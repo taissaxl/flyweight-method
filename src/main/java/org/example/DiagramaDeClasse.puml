@@ -1,0 +1,39 @@
+@startuml
+
+package "org.example" {
+
+    class Cliente {
+        - nome : String
+        - cidadeResidencia : Cidade
+        + obterCliente() : String
+    }
+
+    class Cidade {
+        - nome : String
+        - uf : String
+        + getNome() : String
+        + getUf() : String
+    }
+
+    class Petshop {
+        - clientes : List<Cliente>
+        + matricular(nomeCliente : String, nomeCidade : String, uf : String) : void
+        + obterClientes() : List<String>
+    }
+
+    class CidadeFactory {
+        - cidades : Map<String, Cidade>
+        + getCidade(nome : String, uf : String) : Cidade
+        + getTotalCidades() : int
+    }
+
+    ' relação principal do flyweight
+    Cliente --> "1" Cidade
+
+    ' dependências (linhas pontilhadas) parecidas com o diagrama da escola
+    Petshop ..> "0..*" Cliente
+    Petshop ..> CidadeFactory
+    CidadeFactory ..> "0..*" Cidade
+}
+
+@enduml
